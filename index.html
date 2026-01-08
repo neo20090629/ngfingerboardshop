@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NG.FINGERBOARDS - 專業手指滑板 | ngfingerboardshop.com</title>
+    <meta name="description" content="NG.FINGERBOARDS 提供高品質手工手指滑板、客製化板身及專業配件。探索我們的產品，打造專屬於您的專業手指滑板體驗。">
+    <link rel="canonical" href="https://ngfingerboardshop.com">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ngfingerboardshop.com">
+    <meta property="og:title" content="NG.FINGERBOARDS - 專業手指滑板">
+    <meta property="og:description" content="NG.FINGERBOARDS 提供高品質手工手指滑板、客製化板身及專業配件。">
+    <meta property="og:image" content="https://ngfingerboardshop.com/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ngfingerboardshop.com">
+    <meta property="twitter:title" content="NG.FINGERBOARDS - 專業手指滑板">
+    <meta property="twitter:description" content="NG.FINGERBOARDS 提供高品質手工手指滑板、客製化板身及專業配件。">
+    <meta property="twitter:image" content="https://ngfingerboardshop.com/logo.png">
+
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #000;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        /* 隱藏捲軸但保留功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 flex flex-col min-h-screen dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- 頂部導覽列 (Logo + 購物車 + 手機選單按鈕) -->
+    <nav class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 fixed w-full z-20 top-0 h-24">
+        <div class="w-full px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <div class="flex items-center">
+                <!-- 手機版選單按鈕 -->
+                <button onclick="toggleSidebar()" class="md:hidden p-2 -ml-2 mr-2 text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <a href="#" class="flex items-center">
+                    <img src="./logo.png?v=2" alt="NG.FINGERBOARDS" class="h-20 w-auto object-contain dark:invert">
+                </a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="cart-btn" class="relative p-2 text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="cart-badge bg-black text-white hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要佈局容器 -->
+    <div class="flex pt-16 min-h-screen relative">
+        
+        <!-- 側邊欄遮罩 (手機版) -->
+        <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-gray-600 bg-opacity-75 z-20 hidden md:hidden"></div>
+
+        <!-- 側邊欄 -->
+        <aside id="main-sidebar" class="fixed md:sticky top-24 left-0 h-[calc(100vh-6rem)] bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-30 overflow-y-auto no-scrollbar">
+            <div class="py-6 px-4 space-y-6">
+                
+                <!-- 導覽連結 -->
+                <div class="space-y-1">
+                    <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">
+                        About | 品牌介紹
+                    </a>
+                    <a href="#" onclick="filterProducts('all')" class="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">
+                        All Products | 所有商品
+                    </a>
+                    
+                    <button onclick="openCSModal()" class="w-full text-left px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">
+                        Contact CS | 客服中心
+                    </button>
+                    
+                    <!-- 商品分類 (可展開) -->
+                    <div>
+                        <button onclick="toggleSubmenu('product-categories')" class="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 focus:outline-none">
+                            <span>Categories | 商品分類</span>
+                            <svg id="product-categories-icon" class="w-4 h-4 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="product-categories" class="hidden mt-1 pl-4 space-y-1">
+                            <a href="#products" onclick="filterProducts('all')" class="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 rounded-md hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+                                All | 所有
+                            </a>
+                            <a href="#products" onclick="filterProducts('deck')" class="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 rounded-md hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+                                Decks | 板身
+                            </a>
+                            <a href="#products" onclick="filterProducts('truck')" class="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 rounded-md hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+                                Trucks | 輪架
+                            </a>
+                            <a href="#products" onclick="filterProducts('wheel')" class="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 rounded-md hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+                                Wheels | 輪子
+                            </a>
+                            <a href="#products" onclick="filterProducts('accessory')" class="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 rounded-md hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+                                Accessories | 配件
+                            </a>
+                            <a href="#products" onclick="filterProducts('obstacle')" class="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 rounded-md hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+                                Obstacles | 道具
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 設定區塊 -->
+                <div class="pt-6 border-t border-gray-200 dark:border-gray-800">
+                    <h3 class="px-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        Settings | 設定
+                    </h3>
+                    <div class="mt-2 space-y-4 px-3">
+                        <!-- 深色模式切換 -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Dark Mode | 深色模式</span>
+                            <button onclick="toggleDarkMode()" id="dark-mode-toggle" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-gray-200 dark:bg-black">
+                                <span id="dark-mode-dot" class="translate-x-0 dark:translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <main class="flex-1 w-full md:w-auto bg-white min-h-[calc(100vh-6rem)]">
+            
+            <!-- Hero 區塊 -->
+            <section id="home" class="relative bg-white overflow-hidden border-b border-gray-100">
+                <div class="max-w-7xl mx-auto">
+                    <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32 px-4 sm:px-6 lg:px-8">
+                        <main class="mt-10 mx-auto max-w-7xl sm:mt-12 md:mt-16 lg:mt-20 xl:mt-28">
+                            <div class="sm:text-center lg:text-left">
+                                <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                                    <span class="block xl:inline">極致滑行</span>
+                                    <span class="block text-black xl:inline">街頭靈魂</span>
+                                </h1>
+                                <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                                    專為滑板人打造的專業裝備。從板身到輪架，每一個細節都為了更好的體驗。
+                                </p>
+                                <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                                    <div class="rounded-md shadow">
+                                        <a href="#products" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-black hover:bg-gray-800 md:py-4 md:text-lg md:px-10">
+                                            瀏覽商品
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+                <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 bg-gray-100 flex items-center justify-center">
+                     <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?ixlib=rb-1.2.1&auto=format&fit=crop&w=1470&q=80" alt="Skateboarder">
+                </div>
+            </section>
+
+            <!-- 產品列表區塊 -->
+            <section id="products" class="py-12 bg-white px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto">
+                    <div class="border-b border-gray-200 pb-5 mb-8">
+                        <h2 id="category-title" class="text-3xl font-bold text-black">所有商品</h2>
+                    </div>
+                    
+                    <div id="product-list" class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                        <!-- 產品卡片將由 JavaScript 動態生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 關於我們 -->
+            <section id="about" class="py-16 bg-gray-50 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center">
+                        <div class="relative">
+                            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1566576912906-254346c91e0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="About NG Fingerboards">
+                            </div>
+                        </div>
+                        <div class="mt-10 lg:mt-0 lg:ml-8">
+                            <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">關於 NG.FINGERBOARDS</h2>
+                            <div class="mt-4 text-lg text-gray-500 space-y-4">
+                                <p>
+                                    我們是一群熱愛滑板文化的夥伴。NG.FINGERBOARDS 成立於 2024 年，致力於推廣手指滑板文化，讓更多人體驗這項微縮極限運動的魅力。
+                                </p>
+                                <p>
+                                    在這裡，你不僅能找到最適合的專業裝備，更能感受到街頭文化的純粹。我們堅持品質，從板身的木材選用到輪架的精密結構，每一個細節都經過嚴格測試，只為了讓你完成每一個完美的動作。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 頁尾 -->
+            <footer class="bg-black text-white mt-auto">
+                <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                    <div class="text-center md:text-left md:flex md:justify-between">
+                        <div class="mb-4 md:mb-0">
+                            <span class="text-xl font-bold tracking-wider">NG.FINGERBOARDS</span>
+                            <p class="text-gray-400 text-sm mt-2">Since 2024</p>
+                        </div>
+                        <div class="text-gray-400 text-sm">
+                            &copy; 2024 NG.FINGERBOARDS. All rights reserved.
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 購物車側邊欄 (Modal) -->
+    <div id="cart-modal" class="fixed inset-0 overflow-hidden z-50 hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gray-500 bg-opacity-75 transition-opacity" id="cart-backdrop"></div>
+            <div class="fixed inset-y-0 right-0 pl-10 max-w-full flex">
+                <div class="w-screen max-w-md">
+                    <div class="h-full flex flex-col bg-white dark:bg-gray-900 shadow-xl overflow-y-scroll">
+                        <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                            <div class="flex items-start justify-between">
+                                <h2 class="text-lg font-medium text-gray-900 dark:text-white" id="slide-over-title" data-i18n="cart_title">購物車</h2>
+                                <div class="ml-3 h-7 flex items-center">
+                                    <button id="close-cart" type="button" class="-m-2 p-2 text-gray-400 hover:text-gray-500">
+                                        <span class="sr-only">Close panel</span>
+                                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-8">
+                                <div class="flow-root">
+                                    <ul id="cart-items" role="list" class="-my-6 divide-y divide-gray-200 dark:divide-gray-800">
+                                        <!-- 購物車項目將由 JS 生成 -->
+                                        <li id="empty-cart-msg" class="py-6 text-center text-gray-500" data-i18n="cart_empty">
+                                            購物車是空的
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 dark:border-gray-800 py-6 px-4 sm:px-6">
+                            <div class="flex justify-between text-base font-medium text-gray-900 dark:text-white">
+                                <p data-i18n="total">總計</p>
+                                <p id="cart-total">NT$ 0</p>
+                            </div>
+                            <p class="mt-0.5 text-sm text-gray-500" data-i18n="shipping_note">運費將在結帳時計算。</p>
+                            <div class="mt-6">
+                                <button onclick="checkout()" class="w-full flex justify-center items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-black dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200" data-i18n="checkout">結帳</button>
+                            </div>
+                            <div class="mt-6 flex justify-center text-sm text-center text-gray-500">
+                                <p>
+                                    <span data-i18n="or">或是</span> <button type="button" class="text-black dark:text-white font-medium hover:text-gray-800" onclick="document.getElementById('cart-modal').classList.add('hidden')" data-i18n="continue_shopping">繼續購物<span aria-hidden="true"> &rarr;</span></button>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商品詳情彈窗 (Modal) -->
+    <div id="product-detail-modal" class="fixed inset-0 overflow-hidden z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gray-500 bg-opacity-75 transition-opacity" id="detail-backdrop"></div>
+            <div class="fixed inset-y-0 right-0 pl-10 max-w-full flex">
+                <div class="w-screen max-w-2xl">
+                    <div class="h-full flex flex-col bg-white dark:bg-gray-900 shadow-xl overflow-y-scroll">
+                        <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                            <div class="flex items-start justify-between">
+                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white" id="detail-name">商品名稱</h2>
+                                <div class="ml-3 h-7 flex items-center">
+                                    <button id="close-detail" type="button" class="-m-2 p-2 text-gray-400 hover:text-gray-500">
+                                        <span class="sr-only">Close panel</span>
+                                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-8">
+                                <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
+                                    <img id="detail-image" src="" alt="" class="h-full w-full object-cover object-center">
+                                </div>
+                                <div class="mt-6">
+                                    <h3 class="text-sm font-medium text-gray-900 dark:text-gray-300">Category | 分類</h3>
+                                    <p id="detail-category" class="mt-1 text-sm text-gray-500 dark:text-gray-400"></p>
+                                </div>
+                                <div class="mt-6">
+                                    <h3 class="text-sm font-medium text-gray-900 dark:text-gray-300">Description | 商品介紹</h3>
+                                    <div id="detail-description" class="mt-2 text-base text-gray-600 dark:text-gray-400 space-y-4">
+                                        <!-- 商品介紹文字 -->
+                                    </div>
+                                </div>
+
+                                <!-- 客製化選項容器 -->
+                                <div id="custom-options-container" class="mt-8 hidden border-t border-gray-200 dark:border-gray-800 pt-6">
+                                    <div id="shape-selection" class="space-y-4">
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Step 1: Select Shape | 選擇板型</h3>
+                                        <div id="shape-list" class="grid grid-cols-1 gap-4">
+                                            <!-- 板型選項將由 JS 生成 -->
+                                        </div>
+                                    </div>
+                                    <div id="special-selection" class="mt-8 space-y-4 hidden">
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Step 2: Special Features | 選擇特殊加工</h3>
+                                        <div id="special-list" class="grid grid-cols-1 gap-4">
+                                            <!-- 特殊選項將由 JS 生成 -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-8 flex items-center justify-between border-t border-gray-200 dark:border-gray-800 pt-6">
+                                    <span id="detail-price" class="text-3xl font-bold text-gray-900 dark:text-white">NT$ 0</span>
+                                    <button id="detail-add-to-cart" class="flex items-center justify-center rounded-md border border-transparent bg-black dark:bg-white px-8 py-3 text-base font-medium text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 focus:outline-none">
+                                        Add to Cart | 加入購物車
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 懸浮客服聊天按鈕 -->
+    <button onclick="toggleChat()" class="fixed bottom-6 right-6 z-[60] bg-black dark:bg-white text-white dark:text-black p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-200 focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+    </button>
+
+    <!-- 彈出式聊天視窗 -->
+    <div id="chat-window" class="fixed bottom-24 right-6 w-80 sm:w-96 h-[500px] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl z-[60] flex flex-col overflow-hidden border border-gray-200 dark:border-gray-800 hidden transform transition-all duration-300 translate-y-4 opacity-0 scale-95">
+        <!-- 聊天標題 -->
+        <div class="bg-black dark:bg-gray-800 p-4 flex items-center justify-between text-white">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                    <span class="text-xs font-bold">NG</span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold">NG 客服中心</h3>
+                    <p class="text-[10px] opacity-70">We're online! | 線上服務中</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="hover:opacity-70">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- 聊天訊息區 -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-gray-900 no-scrollbar">
+            <div class="flex items-start">
+                <div class="bg-gray-200 dark:bg-gray-800 p-3 rounded-2xl rounded-tl-none text-xs text-gray-700 dark:text-gray-300 max-w-[80%]">
+                    您好！有任何客製化需求或商品問題，歡迎直接留言給我們喔！👋
+                </div>
+            </div>
+            <!-- 動態訊息將插入在此 -->
+        </div>
+
+        <!-- 輸入區 -->
+        <div class="p-4 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+            <div id="chat-user-info" class="mb-4">
+                <input type="text" id="chat-user-name" placeholder="Name | 您的姓名" class="w-full text-xs p-2 border border-gray-200 dark:border-gray-700 dark:bg-gray-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-black">
+            </div>
+            <div class="flex items-center space-x-2">
+                <textarea id="chat-input" rows="1" placeholder="Type a message... | 輸入訊息" class="flex-1 text-sm p-2 bg-gray-100 dark:bg-gray-800 border-none rounded-lg focus:outline-none focus:ring-1 focus:ring-black resize-none no-scrollbar"></textarea>
+                <button onclick="sendChatMessage()" class="p-2 bg-black dark:bg-white text-white dark:text-black rounded-lg hover:opacity-80 transition-opacity">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入主要邏輯腳本 -->
+    <script src="script.js"></script>
+</body>
+</html>
